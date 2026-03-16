@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Trust Scanner | Security Dashboard</title>
+    <!-- Google Fonts: Outfit for precise, modern dashboard look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;,">
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <div class="shield-container">
+                    <i class="fa-solid fa-shield-halved animated-shield"></i>
+                </div>
+                <h1>Website Trust Scanner</h1>
+            </div>
+            <p class="subtitle">AI-Powered Phishing & Fake Website Detection</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Left Main Content -->
+            <div class="main-column">
+                <!-- Search Section -->
+                <section class="search-section glass-panel">
+                    <h2>URL Threat Analysis</h2>
+                    <form id="detectForm">
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-crosshairs scan-icon"></i>
+                                <input type="text" id="urlInput" placeholder="Enter target URL (e.g., example.com)" required>
+                            </div>
+                            <button type="submit" id="detectBtn">
+                                <span>Detect Risk</span>
+                                <i class="fa-solid fa-radar fa-spin fa-fw hidden" id="btnSpinner"></i>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Results Section (Hidden initially) -->
+                <section id="resultsSection" class="results-section hidden">
+                    <div class="results-grid">
+                        <!-- Gauge Card -->
+                        <div class="glass-panel gauge-card">
+                            <h3>Trust Level</h3>
+                            <div class="canvas-container">
+                                <canvas id="gaugeChart"></canvas>
+                            </div>
+                            <h2 id="statusText" class="status-text">--</h2>
+                            <div id="statusIcon" class="status-icon-container"></div>
+                        </div>
+                        
+                        <!-- AI Explanation Card -->
+                        <div class="glass-panel ai-card">
+                            <h3><i class="fa-solid fa-brain"></i> AI Explanation</h3>
+                            <ul id="reasonsList" class="reasons-list">
+                                <!-- Populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- History Section -->
+                <section class="history-section glass-panel">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Scan History</h3>
+                    <ul id="historyList" class="history-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </section>
+
+                <!-- Reviews Section -->
+                <section class="reviews-section glass-panel">
+                    <h3><i class="fa-solid fa-users"></i> Community Feedback</h3>
+                    <div class="add-review">
+                        <h4>Submit Intel</h4>
+                        <form id="reviewForm">
+                            <div class="review-inputs-inline">
+                                <input type="text" id="reviewName" placeholder="Agent Alias" required>
+                                <input type="text" id="reviewUrl" placeholder="Target URL" required>
+                            </div>
+                            <div class="star-rating-input">
+                                <span>Trust Rating:</span>
+                                <div class="stars" id="starInput">
+                                    <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5" class="active">★</span>
+                                </div>
+                            </div>
+                            <textarea id="reviewText" placeholder="Detailed report..." required></textarea>
+                            <button type="submit">Upload Intelligence</button>
+                        </form>
+                    </div>
+                    <div class="reviews-list" id="reviewsContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="sidebar-column">
+                <!-- Live Threat Stats -->
+                <section class="glass-panel widget live-stats">
+                    <h3><i class="fa-solid fa-chart-line"></i> Global Threat Map</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Scans Today</span>
+                        <span class="stat-value neon-blue">14,239</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Phishing Blocked</span>
+                        <span class="stat-value neon-red">3,492</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">AI Accuracy</span>
+                        <span class="stat-value neon-green">99.8%</span>
+                    </div>
+                </section>
+
+                <!-- Recent Alerts -->
+                <section class="glass-panel widget alerts-widget">
+                    <h3><i class="fa-solid fa-bell"></i> Live Alerts</h3>
+                    <ul class="alert-list marquee-vertical">
+                        <li><span class="danger-badge">CRITICAL</span> paypal-update-account.com</li>
+                        <li><span class="warn-badge">SUSPICIOUS</span> amazon-support-desk.net</li>
+                        <li><span class="danger-badge">CRITICAL</span> netflix-payment-fail.info</li>
+                        <li><span class="danger-badge">CRITICAL</span> chase-bank-secure-login.com</li>
+                        <li><span class="warn-badge">SUSPICIOUS</span> apple-id-verification-2fa.org</li>
+                    </ul>
+                </section>
+
+                <!-- Security Tips -->
+                <section class="glass-panel widget tips-widget">
+                    <h3><i class="fa-solid fa-lightbulb"></i> Agent Directives</h3>
+                    <div class="tip-card">
+                        <i class="fa-solid fa-lock"></i>
+                        <p>Always verify the domain name matches exactly. Attackers use zero-width characters.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fa-brands fa-expeditedssl"></i>
+                        <p>A padlock (HTTPS) means the connection is encrypted, not that the site is legitimate.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fa-solid fa-at"></i>
+                        <p>Beware of URLs containing '@'. Browsers ignore everything before it.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="glass-footer">
+            <p>&copy; 2026 Website Trust Scanner. CyberSec AI Division.</p>
+        </footer>
+    </div>
+
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
